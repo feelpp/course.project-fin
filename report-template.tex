@@ -1,0 +1,215 @@
+\documentclass[english,10pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{top=3cm, bottom=3cm, left=3cm , right=3cm}
+
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{hyperref}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
+
+\title{Project Report: Solving a Poisson-type PDE\\using Finite Element Method in 2D}
+\author{Your Name and Student ID\\
+\texttt{your.email@example.com}}
+\date{Master CSMI\\
+Academic Year 2025-2026\\
+\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+% Write a brief summary (150-250 words) covering:
+% - What problem you are solving
+% - How you solved it (FEM approach, C++ implementation)
+% - Main tools used (Eigen, CMake, Docker, GitHub Actions)
+% - Key results obtained
+% - Include your GitHub repository link: \url{https://github.com/username/repo}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+% Guidelines:
+% - Provide context: Why is this problem important?
+% - Briefly introduce the finite element method
+% - State your project objectives
+% - Outline the structure of this report
+
+\section{Mathematical Formulation}
+
+\subsection{Problem Statement}
+% Guidelines:
+% - Present the PDE you are solving (strong formulation)
+% - Define the domain and boundary conditions
+% - Explain the physical interpretation of the problem
+
+\subsection{Weak Formulation}
+% Guidelines:
+% - Derive the weak (variational) formulation
+% - Define the function spaces (Sobolev spaces)
+% - State existence and uniqueness results (cite theorems)
+% [Note: Include content from functional analysis colleague here]
+
+\subsection{Finite Element Discretization}
+% Guidelines:
+% - Describe the mesh and triangulation approach
+% - Present the finite element space (e.g., P1 Lagrange elements)
+% - Explain basis functions and shape functions
+% - Derive the discrete variational formulation
+% - Show how it leads to the linear system Ax = b
+
+\section{Implementation}
+
+\subsection{Software Architecture}
+% Guidelines:
+% - Describe your overall code organization (classes, modules, functions)
+% - Explain main data structures used
+% - Include a UML diagram or architecture diagram if helpful
+% - Justify your design choices
+
+\subsection{Key Components}
+% Guidelines - briefly describe each component:
+% - Mesh reading and representation
+% - Assembly of stiffness matrix and load vector
+% - Treatment of boundary conditions
+% - Linear system solver (using Eigen)
+% - Solution output and visualization (VTK format)
+
+\subsection{Code Examples}
+% Guidelines:
+% - Include relevant code snippets (not entire files)
+% - Focus on the most interesting or complex parts
+% - Explain your implementation choices
+% - Use lstlisting environment for code formatting
+
+\subsection{Build System}
+% Guidelines:
+% - Explain your CMakeLists.txt structure
+% - Describe dependency management
+% - Show how to build the project
+
+\section{Software Engineering Practices}
+
+\subsection{Version Control}
+% Guidelines:
+% - Describe your Git workflow (issue-driven development)
+% - Explain branching strategy (issue → branch → PR)
+% - Discuss commit practices and messages
+% - Show examples from your Git history
+
+\subsection{Testing}
+% Guidelines:
+% - Describe your testing strategy
+% - List the main test cases implemented
+% - Present test results and coverage
+% - Explain how tests validate correctness
+
+\subsection{Continuous Integration/Deployment}
+% Guidelines:
+% - Explain your GitHub Actions workflow
+% - Describe the CI/CD pipeline stages (build, test, deploy)
+% - Show build status and test results
+% - Include relevant screenshots or logs
+
+\subsection{Containerization}
+% Guidelines:
+% - Explain your Dockerfile and container setup
+% - Describe how to build and run the Docker image
+% - Discuss benefits for reproducibility
+% - Provide usage examples
+
+\subsection{Documentation}
+% Guidelines:
+% - Describe your README content
+% - Explain code documentation approach (comments, Doxygen, etc.)
+% - Discuss how documentation helps users
+
+\section{Numerical Results}
+
+\subsection{Validation Tests}
+% Guidelines:
+% - Describe test problems with known solutions
+% - Present mesh validation results (area, perimeter checks)
+% - Show that your implementation produces correct results
+
+\subsection{Solution Visualization}
+% Guidelines:
+% - Include plots of numerical solutions
+% - Show different test cases
+% - Discuss solution behavior and physical interpretation
+
+\subsection{Convergence Analysis}
+% Guidelines (if analytical solution available):
+% - Present convergence study (error vs mesh size)
+% - Show convergence rates in tables and plots
+% - Compare with theoretical expectations
+
+\subsection{Performance Analysis}
+% Guidelines:
+% - Report execution times for different mesh sizes
+% - Analyze computational complexity
+% - Discuss bottlenecks and optimization opportunities
+
+\section{Discussion}
+
+\subsection{Challenges}
+% Guidelines:
+% - Describe main difficulties encountered (technical, mathematical, software)
+% - Explain how you overcame these challenges
+% - What would you do differently?
+
+\subsection{Lessons Learned}
+% Guidelines:
+% - Technical skills developed (C++, FEM, numerical methods)
+% - Software engineering practices learned
+% - Project management experience
+% - Reflection on the learning process
+
+\subsection{Limitations}
+% Guidelines:
+% - Acknowledge limitations of your implementation
+% - Discuss assumptions made
+% - Identify areas for improvement
+
+\section{Conclusion}
+% Guidelines:
+% - Summarize main achievements
+% - Reflect on project success
+% - Suggest possible extensions or future work
+% - Final remarks
+
+\section*{Acknowledgments}
+% Optional: Acknowledge help, resources, or tools used
+
+\bibliographystyle{plain}
+\bibliography{references}
+% Create a references.bib file with your citations
+% Include at least: FEM textbooks, Eigen library, mesh generation tools
+
+\appendix
+
+\section{User Guide}
+% Guidelines:
+% - Provide clear installation instructions
+% - Show how to build and run the code
+% - Include usage examples
+% - Document command-line options or configuration files
+
+\section{Additional Material}
+% Optional: Include supplementary figures, tables, or detailed results
+
+\end{document}

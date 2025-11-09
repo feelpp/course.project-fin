@@ -1,0 +1,840 @@
+\documentclass[english,10pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{top=3cm, bottom=3cm, left=3cm , right=3cm}
+
+\usepackage[utf8x]{inputenc}
+\usepackage[french,english]{babel}
+\usepackage{hyperref}
+
+\usepackage{amsmath,amssymb,calc}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
+
+\title{Project Development and Management\\
+Master CSMI - C++ FEM Project}
+\author{Course Instructor}
+\date{Academic Year 2025-2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section*{Overview}
+
+This document describes the project management aspects of the joint C++ and Project Development course. This project is designed to teach students not only advanced C++ programming for scientific computing but also modern software engineering practices that are essential in both academic and industrial settings.
+
+\section{Introduction}
+
+This project is part of a collaborative effort between two courses: \textbf{C++ for Scientific Computing} and \textbf{Project Development and Management}. The goal is to provide students with a comprehensive learning experience that combines advanced C++ programming techniques with essential software engineering and project management practices.
+
+\subsection{C++ for Scientific Computing Component}
+
+Students will focus on implementing a finite element method (FEM) to solve a Poisson-type partial differential equation (PDE) in a 2D domain. This involves:
+\begin{itemize}
+\item Understanding the mathematical formulation of the problem
+\item Translating it into efficient C++ code
+\item Using tools such as \textsc{Eigen} and \textsc{Gmsh} for linear algebra and mesh generation
+\item Development of high-performance, well-structured, and reusable code for scientific applications
+\end{itemize}
+
+The technical specifications for the C++ implementation are provided in the separate document \texttt{project-cpp.pdf}.
+
+\subsection{Project Development and Management Component}
+
+In this course component, students are introduced to modern development workflows and tools that are critical for software projects:
+\begin{itemize}
+\item Version control with GitHub and GitHub Classroom
+\item Continuous Integration and Continuous Deployment (CI/CD) using GitHub Actions
+\item Unit testing and test-driven development
+\item Docker for containerization and reproducibility
+\item Documentation and reporting using \LaTeX
+\item Collaborative development practices
+\end{itemize}
+
+These practices ensure that the code developed is not only functionally correct but also maintainable, testable, and easily deployable.
+
+\subsection{Learning Objectives}
+
+By combining these two courses, students are expected to:
+\begin{itemize}
+\item Gain technical skills in scientific computing and C++ programming
+\item Develop proficiency in collaborative software development techniques
+\item Learn to manage complex technical tasks in parallel with software engineering practices
+\item Prepare for careers in both academia and industry where such skills are essential
+\end{itemize}
+
+This joint project simulates real-world scenarios where complex technical tasks must be managed with professional software development standards.
+
+\section{Project Management Requirements}
+
+\subsection{Version Control with GitHub}
+
+All project development must take place in a GitHub repository using GitHub Classroom. The following aspects are required:
+
+\subsubsection{Repository Setup}
+\begin{itemize}
+\item Accept the assignment through GitHub Classroom link (provided by instructor)
+\item Your repository will be automatically created from the template
+\item Repository can be private (recommended) within the classroom organization
+\item Ensure repository contains appropriate \texttt{.gitignore} for C++, \LaTeX, and build artifacts
+\end{itemize}
+
+\subsubsection{Branching Strategy}
+
+Follow an issue-driven development workflow:
+
+\begin{enumerate}
+\item \textbf{Create an issue} on GitHub describing the feature, bug, or task
+\item \textbf{Create a branch} from \texttt{main} linked to that issue
+\item \textbf{Implement and commit} changes to the branch
+\item \textbf{Create a Pull Request} (PR) when ready, referencing the issue
+\item \textbf{Merge to main} after CI passes
+\end{enumerate}
+
+\textbf{Branch naming convention:}
+\begin{itemize}
+\item Feature: \texttt{feature/issue-number-short-description} (e.g., \texttt{feature/5-mesh-reader})
+\item Bugfix: \texttt{bugfix/issue-number-short-description} (e.g., \texttt{bugfix/12-fix-area-calculation})
+\item Always reference the issue number in branch name
+\end{itemize}
+
+\textbf{Sub-issues workflow:}
+\begin{itemize}
+\item Large features can be broken down into sub-issues
+\item Create a parent issue (e.g., \#5 "Implement FEM Assembly")
+\item Create sub-issues (e.g., \#6 "Compute elementary matrices", \#7 "Apply boundary conditions")
+\item All sub-issues are implemented in the same parent branch using separate commits
+\item Each commit should reference the specific sub-issue: \texttt{git commit -m "feat: compute elementary matrices \#6"}
+\item All sub-issues must be resolved before parent PR is merged
+\item The final PR closes both parent and all sub-issues: "Closes \#5, \#6, \#7"
+\end{itemize}
+
+\textbf{Important rules:}
+\begin{itemize}
+\item The \texttt{main} branch should always contain stable and functional code
+\item Never commit directly to \texttt{main} after initial setup
+\item Always link branches to issues
+\item Always reference issues in commit messages (e.g., "Closes \#5" or "Refs \#5")
+\end{itemize}
+
+\subsubsection{Commits and Pull Requests}
+
+\textbf{Commit message best practices:}
+\begin{itemize}
+\item Write clear, descriptive commit messages
+\item Follow conventional commits format (optional but recommended):
+  \begin{itemize}
+  \item \texttt{feat: add mesh reading functionality}
+  \item \texttt{fix: correct area calculation for triangles}
+  \item \texttt{docs: update README with build instructions}
+  \item \texttt{test: add unit tests for assembly}
+  \end{itemize}
+\item Always reference the issue: \texttt{"feat: implement assembly \#5"} or \texttt{"Closes \#5"}
+\item Use \texttt{Closes \#N}, \texttt{Fixes \#N}, or \texttt{Resolves \#N} to auto-close issues
+\end{itemize}
+
+\textbf{Pull Request requirements:}
+\begin{itemize}
+\item Every feature/bugfix must go through a PR (even for individual work)
+\item PR title should reference the issue: "Feature: Mesh reading (Closes \#5)"
+\item PR description must include:
+  \begin{itemize}
+  \item Reference to the issue being addressed
+  \item Summary of changes made
+  \item Testing performed
+  \item Any breaking changes or special notes
+  \end{itemize}
+\item CI checks must pass before merge
+\item PRs provide documentation of your development process and decision-making
+\item Use PR templates if provided in the repository
+\end{itemize}
+
+\subsubsection{Individual Work and Issue Management}
+This is an \textbf{individual assignment}. Each student must:
+\begin{itemize}
+\item Work independently on their own repository
+\item Write their own code and documentation
+\item Use GitHub Issues to track all tasks, features, and bugs
+\item Follow the issue → branch → PR workflow for all development
+\item Use GitHub Projects board for task management (optional but recommended)
+\item Break down large tasks into manageable issues and sub-issues
+\item All work must be original and individually produced
+\end{itemize}
+
+\textbf{Issue management best practices:}
+\begin{itemize}
+\item Create issues for each feature, bug, or task before starting work
+\item Use labels to categorize issues (e.g., \texttt{feature}, \texttt{bug}, \texttt{documentation}, \texttt{testing})
+\item Assign issues to milestones (Version 0, Version 1, Version 2)
+\item Close issues via commit messages or PRs using keywords
+\item Use issue templates if provided
+\item Link related issues using GitHub's issue linking
+\end{itemize}
+
+\subsection{Continuous Integration with GitHub Actions}
+
+Implement continuous integration (CI) to automatically build, test, and verify code integrity whenever changes are pushed to the repository.
+
+\subsubsection{GitHub Actions Workflow}
+Set up a GitHub Actions workflow (\texttt{.github/workflows/ci.yml}) that includes:
+\begin{itemize}
+\item Automatic compilation of C++ code using CMake
+\item Execution of unit tests upon each commit or pull request
+\item Multiple platform testing (at least Ubuntu Linux)
+\item Compilation with multiple compilers (gcc, clang) if possible
+\end{itemize}
+
+\subsubsection{Automated Testing}
+\begin{itemize}
+\item Write unit tests to validate your code functionality
+\item Tests should cover:
+  \begin{itemize}
+  \item Mesh reading and validation
+  \item Area and perimeter calculations
+  \item Matrix assembly operations
+  \item Quadrature formula accuracy
+  \item Known analytical solutions (where available)
+  \end{itemize}
+\item Use a testing framework (e.g., Google Test, Catch2, or similar)
+\item Tests should be run automatically as part of the CI pipeline
+\item Aim for reasonable code coverage (target: >70\% of critical components)
+\item CI should fail if tests do not pass
+\end{itemize}
+
+\subsubsection{Code Quality (Optional but Recommended)}
+\begin{itemize}
+\item Integrate static code analysis tools like \texttt{cppcheck} or \texttt{clang-tidy}
+\item Ensure code adheres to C++ best practices
+\item Check for memory leaks using valgrind (optional)
+\item Format checking using \texttt{clang-format} (optional)
+\end{itemize}
+
+\subsection{Containerization with Docker}
+
+To ensure reproducibility and ease of use, a Docker image must be created for your project.
+
+\subsubsection{Dockerfile Requirements}
+Write a \texttt{Dockerfile} that:
+\begin{itemize}
+\item Uses an appropriate base image (e.g., Ubuntu 22.04 or 24.04)
+\item Installs all necessary dependencies:
+  \begin{itemize}
+  \item CMake
+  \item C++ compiler (g++ or clang++)
+  \item Eigen library
+  \item Gmsh (if needed for mesh generation)
+  \item Testing framework
+  \item \LaTeX\ (texlive-full for documentation)
+  \end{itemize}
+\item Copies the project source code
+\item Compiles the C++ code using CMake
+\item Sets up the environment to run the program
+\item Includes example meshes and configuration files
+\end{itemize}
+
+\subsubsection{Automated Docker Build}
+\begin{itemize}
+\item Use GitHub Actions to automate Docker image creation
+\item Build Docker image on every successful CI pipeline run
+\item Push Docker image to GitHub Packages (GitHub Container Registry)
+\item Tag images appropriately (e.g., \texttt{latest}, \texttt{v1.0}, \texttt{v2.0})
+\end{itemize}
+
+\subsubsection{Docker Image Usage}
+The final Docker image should:
+\begin{itemize}
+\item Allow users to run your program with minimal setup
+\item Provide clear instructions in README for running containers
+\item Mount volumes for input/output files
+\item Example command: 
+\begin{verbatim}
+docker run -v $(pwd)/data:/data ghcr.io/username/project:latest
+\end{verbatim}
+\end{itemize}
+
+\subsection{Documentation}
+
+Comprehensive documentation is essential for project success.
+
+\subsubsection{README.md}
+The repository must contain a well-structured \texttt{README.md} file with:
+\begin{itemize}
+\item Project title and brief description
+\item Authors/contributors
+\item Table of contents (for longer READMEs)
+\item Prerequisites and dependencies
+\item Installation instructions (local build)
+\item Usage instructions with examples
+\item Docker usage instructions
+\item Running tests
+\item Project structure overview
+\item Links to documentation, CI status badges, and Docker images
+\item License information
+\item Acknowledgments
+\end{itemize}
+
+\subsubsection{Code Documentation}
+\begin{itemize}
+\item Use clear, descriptive variable and function names
+\item Document all classes and functions with comments
+\item Use Doxygen-style comments for generating API documentation (optional)
+\item Include inline comments for complex algorithms
+\item Document assumptions and limitations
+\end{itemize}
+
+\subsubsection{CI/CD Documentation}
+\begin{itemize}
+\item Document the CI pipeline in README or separate \texttt{docs/ci.md}
+\item Explain what tests are run and why
+\item Describe the Docker build process
+\item Include troubleshooting tips for common CI failures
+\end{itemize}
+
+\subsubsection{Report and Presentation}
+\begin{itemize}
+\item Write report in \LaTeX\ (see separate section on reporting requirements)
+\item Create presentation using Beamer class
+\item Both report and presentation sources must be in repository
+\item CI pipeline should build \LaTeX\ documents automatically
+\item Generated PDFs should be available as artifacts
+\end{itemize}
+
+\section{Project Milestones and Timeline}
+
+The project is divided into three main versions with specific deadlines. Following the timeline is mandatory, and deviations will result in grade penalties.
+
+\subsection{Version 0: Project Setup and Reformulation (Due: November 24, 2025)}
+
+\textbf{Deliverables:}
+\begin{itemize}
+\item GitHub repository accepted from GitHub Classroom
+\item Initial project structure set up
+\item README.md with project description
+\item \texttt{.gitignore} configured appropriately
+\item Basic CMake structure in place
+\item Problem reformulation document (can be part of report draft)
+\item Mathematical understanding of the FEM problem
+\item Identification of key components to implement
+\item Initial planning and task breakdown
+\end{itemize}
+
+\textbf{Grading criteria:}
+\begin{itemize}
+\item Repository properly initialized (5\%)
+\item Clear problem understanding demonstrated (5\%)
+\item Project structure planned (5\%)
+\end{itemize}
+
+\textbf{What to commit:}
+\begin{itemize}
+\item Initial README.md
+\item CMakeLists.txt skeleton
+\item Basic directory structure (src/, include/, tests/, docs/, etc.)
+\item .gitignore file
+\item Initial report draft with problem reformulation
+\end{itemize}
+
+\textbf{GitHub Release:} Create release tagged \texttt{v0.1} or \texttt{v0.1.0}
+
+\subsection{Version 1: Implementation with CI/CD (Due: December 11, 2025)}
+
+\textbf{Deliverables:}
+\begin{itemize}
+\item Complete C++ implementation of FEM solver
+\item CMake build system fully functional
+\item Unit tests implemented and passing
+\item GitHub Actions CI/CD pipeline operational
+\item Dockerfile working and image published
+\item Documentation updated (README, code comments)
+\item Mesh reading and processing working
+\item Assembly algorithm implemented
+\item Solver integration with Eigen
+\item Post-processing and VTK export
+\item Validation against expected results
+\end{itemize}
+
+\textbf{Grading criteria:}
+\begin{itemize}
+\item Code functionality and correctness (30\% C++, 5\% Project)
+\item CI/CD pipeline working (10\% Project)
+\item Tests comprehensive and passing (5\% C++, 5\% Project)
+\item Docker image functional (10\% Project)
+\item Code quality and documentation (10\% C++, 5\% Project)
+\end{itemize}
+
+\textbf{What to commit:}
+\begin{itemize}
+\item All source code
+\item Complete test suite
+\item .github/workflows/ci.yml
+\item Dockerfile
+\item Updated README with usage instructions
+\item Example configurations and meshes
+\item Preliminary results
+\end{itemize}
+
+\textbf{GitHub Release:} Create release tagged \texttt{v1.0} or \texttt{v1.0.0}
+
+\textbf{Important:} Minor bug fixes and documentation improvements are allowed after this deadline, but major code changes will result in penalties. Focus should shift to report and presentation.
+
+\subsection{Version 2: Final Report and Presentation (Due: January 13, 2026)}
+
+\textbf{Deliverables:}
+\begin{itemize}
+\item Final report in PDF format (compiled from \LaTeX\ sources)
+\item Oral presentation slides in PDF format (Beamer)
+\item Report and presentation sources in repository
+\item CI pipeline builds documentation automatically
+\item All previous deliverables polished and complete
+\item Final validation and testing complete
+\item Comprehensive results and analysis in report
+\end{itemize}
+
+\textbf{Grading criteria:}
+\begin{itemize}
+\item Report quality and completeness (20\% C++, 25\% Project)
+\item Presentation content and delivery (25\% Project)
+\item Overall project quality (5\% C++, 10\% Project)
+\item Documentation and reproducibility
+\end{itemize}
+
+\textbf{What to commit:}
+\begin{itemize}
+\item Final report source (\texttt{report.tex}) and PDF
+\item Presentation source and PDF
+\item All figures and results
+\item Updated README with final instructions
+\item Final Docker image
+\item Complete documentation
+\end{itemize}
+
+\textbf{GitHub Release:} Create release tagged \texttt{v2.0} or \texttt{v2.0.0}
+
+\textbf{Oral Presentation:} 15-20 minutes per team/individual, followed by Q\&A
+
+\section{Report Requirements}
+
+The report is a critical component of the project and will account for a significant portion of the grade.
+
+\subsection{Report Structure}
+
+The report must be written in \LaTeX\ and should follow this general structure:
+
+\begin{enumerate}
+\item \textbf{Title Page}
+  \begin{itemize}
+  \item Project title
+  \item Authors (student names and IDs)
+  \item Course names and instructors
+  \item Date
+  \item GitHub repository link
+  \end{itemize}
+
+\item \textbf{Abstract}
+  \begin{itemize}
+  \item Brief summary (150-250 words)
+  \item Problem statement
+  \item Methodology
+  \item Key results
+  \end{itemize}
+
+\item \textbf{Table of Contents}
+
+\item \textbf{Introduction}
+  \begin{itemize}
+  \item Context and motivation
+  \item Objectives of the project
+  \item Overview of the finite element method
+  \item Structure of the report
+  \end{itemize}
+
+\item \textbf{Problem Reformulation} (Analysis section provided by colleague)
+  \begin{itemize}
+  \item Mathematical formulation of the PDE
+  \item Weak formulation
+  \item Finite element discretization
+  \item Details of the P1 Lagrange elements
+  \item Assembly algorithm explanation
+  \end{itemize}
+
+\item \textbf{Implementation}
+  \begin{itemize}
+  \item Overall architecture and design
+  \item Data structures and classes
+  \item Mesh data structure
+  \item Matrix and vector representations
+  \item Key algorithms implemented
+  \item Use of STL and Eigen library
+  \item Design decisions and justifications
+  \end{itemize}
+
+\item \textbf{Software Engineering Practices}
+  \begin{itemize}
+  \item Version control workflow
+  \item CI/CD pipeline description
+  \item Testing strategy and coverage
+  \item Docker setup and usage
+  \item Build system (CMake)
+  \end{itemize}
+
+\item \textbf{Numerical Results}
+  \begin{itemize}
+  \item Validation tests (mesh area, perimeter)
+  \item Quadrature formula validation
+  \item Solution visualization
+  \item Convergence analysis (if applicable)
+  \item Comparison with analytical solutions (where available)
+  \item Performance analysis
+  \end{itemize}
+
+\item \textbf{Conclusion}
+  \begin{itemize}
+  \item Summary of achievements
+  \item Challenges encountered and solutions
+  \item Lessons learned
+  \item Possible improvements and future work
+  \end{itemize}
+
+\item \textbf{References}
+
+\item \textbf{Appendices}
+  \begin{itemize}
+  \item User manual
+  \item Code listings (selected important snippets)
+  \item Additional results
+  \item Installation instructions
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Report Formatting}
+
+\begin{itemize}
+\item Length: 15-25 pages (excluding appendices)
+\item Font: 10-12pt
+\item Line spacing: 1.15-1.5
+\item Margins: 2.5-3cm
+\item Figures and tables must be numbered and captioned
+\item All equations must be numbered
+\item Citations must be properly formatted
+\item Code snippets should use appropriate formatting (listings package)
+\end{itemize}
+
+\subsection{Report Evaluation Criteria}
+
+\begin{itemize}
+\item \textbf{Content (60\%)}
+  \begin{itemize}
+  \item Clarity and accuracy of problem formulation
+  \item Completeness of implementation description
+  \item Quality of results and analysis
+  \item Critical evaluation of approach
+  \end{itemize}
+
+\item \textbf{Structure and Presentation (20\%)}
+  \begin{itemize}
+  \item Logical organization
+  \item Clear writing
+  \item Appropriate use of figures and tables
+  \item Professional appearance
+  \end{itemize}
+
+\item \textbf{Technical Quality (20\%)}
+  \begin{itemize}
+  \item Accuracy of technical content
+  \item Appropriate use of mathematical notation
+  \item Quality of code documentation
+  \item Reproducibility of results
+  \end{itemize}
+\end{itemize}
+
+\section{Presentation Requirements}
+
+\subsection{Format}
+
+\begin{itemize}
+\item Duration: 15-20 minutes (followed by 5-10 minutes Q\&A)
+\item Use Beamer class for slides
+\item Slides should be generated from \LaTeX\ sources in repository
+\item PDF should be generated by CI pipeline
+\end{itemize}
+
+\subsection{Content}
+
+The presentation should cover:
+
+\begin{enumerate}
+\item \textbf{Introduction (2-3 minutes)}
+  \begin{itemize}
+  \item Problem context
+  \item Project objectives
+  \end{itemize}
+
+\item \textbf{Methodology (5-6 minutes)}
+  \begin{itemize}
+  \item Brief overview of FEM approach
+  \item Key implementation details
+  \item Software architecture
+  \end{itemize}
+
+\item \textbf{Software Engineering (3-4 minutes)}
+  \begin{itemize}
+  \item Development workflow
+  \item CI/CD pipeline demonstration
+  \item Docker and reproducibility
+  \end{itemize}
+
+\item \textbf{Results (4-5 minutes)}
+  \begin{itemize}
+  \item Validation results
+  \item Visualizations
+  \item Key findings
+  \end{itemize}
+
+\item \textbf{Conclusion (1-2 minutes)}
+  \begin{itemize}
+  \item Summary
+  \item Challenges and lessons learned
+  \item Future work
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Presentation Evaluation Criteria}
+
+\begin{itemize}
+\item \textbf{Content (40\%)}
+  \begin{itemize}
+  \item Coverage of key topics
+  \item Technical accuracy
+  \item Clarity of explanations
+  \end{itemize}
+
+\item \textbf{Delivery (30\%)}
+  \begin{itemize}
+  \item Speaking clarity
+  \item Time management
+  \item Engagement with audience
+  \item Response to questions
+  \end{itemize}
+
+\item \textbf{Visual Quality (30\%)}
+  \begin{itemize}
+  \item Slide design and readability
+  \item Appropriate use of figures
+  \item Professional appearance
+  \end{itemize}
+\end{itemize}
+
+\section{Grading Distribution}
+
+The following table shows the grading distribution for the C++ for Scientific Computing and Project Development and Management courses.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{lcc}
+    \toprule
+    \textbf{Component}                                        & \textbf{C++ Course} & \textbf{Project Course} \\ \midrule
+    \textbf{C++ Code Implementation}                          & 30\%                & -             \\
+    \textbf{Problem Reformulation}                            & 20\%                & 5\%           \\
+    \textbf{CMake Build System}                               & 10\%                & -             \\
+    \textbf{Version Control (GitHub)}                         & -                   & 5\%           \\
+    \textbf{CI/CD (GitHub Actions)}                           & -                   & 10\%          \\
+    \textbf{Unit Testing and Coverage}                        & 5\%                 & 5\%           \\
+    \textbf{Docker and Containerization}                      & -                   & 10\%          \\
+    \textbf{Code Documentation}                               & 10\%                & 5\%           \\
+    \textbf{Project Evaluation}                               & 5\%                 & 10\%          \\
+    \textbf{Final Report}                                     & 20\%                & 25\%          \\
+    \textbf{Oral Presentation}                                & -                   & 25\%          \\
+    \midrule
+    \textbf{Total}                                            & \textbf{100\%}      & \textbf{100\%} \\
+    \bottomrule
+    \end{tabular}
+    \caption{Grading distribution for both courses}
+    \label{tab:grading}
+\end{table}
+
+\subsection{Grade Penalties}
+
+\begin{itemize}
+\item \textbf{Late submission:} -5\% per day late (up to 3 days, after which project may not be accepted)
+\item \textbf{Missing milestones:} -10\% for each missed milestone deadline
+\item \textbf{Major code changes after Version 1:} -5\% to -15\% depending on extent
+\item \textbf{Non-functional CI/CD:} -10\% from Project grade
+\item \textbf{Missing or non-functional Docker:} -10\% from Project grade
+\item \textbf{Plagiarism:} 0\% for the project (and possible disciplinary action)
+\end{itemize}
+
+\subsection{Bonus Points}
+
+Bonus points (up to +5\%) may be awarded for:
+\begin{itemize}
+\item Exceptional code quality and documentation
+\item Advanced features beyond requirements
+\item Particularly insightful analysis in report
+\item Outstanding presentation
+\item Significant contributions to helping classmates (documented)
+\end{itemize}
+
+\section{Resources and Support}
+
+\subsection{Required Software and Tools}
+
+\begin{itemize}
+\item \textbf{C++ compiler:} g++ (>= 9.0) or clang++ (>= 10.0)
+\item \textbf{CMake:} >= 3.15
+\item \textbf{Eigen:} >= 3.3
+\item \textbf{Git:} Latest version
+\item \textbf{Docker:} Latest version
+\item \textbf{\LaTeX:} texlive-full (for documentation)
+\item \textbf{Gmsh:} For mesh visualization (optional)
+\item \textbf{ParaView:} For result visualization
+\item \textbf{Testing framework:} Google Test, Catch2, or similar
+\end{itemize}
+
+\subsection{Recommended Development Environments}
+
+\begin{itemize}
+\item Linux (Ubuntu 22.04/24.04 recommended)
+\item macOS (with Homebrew for package management)
+\item Windows with WSL2 (Windows Subsystem for Linux)
+\item Docker containers for consistent environment
+\end{itemize}
+
+\subsection{Learning Resources}
+
+\begin{itemize}
+\item \textbf{Eigen documentation:} \url{https://eigen.tuxfamily.org/}
+\item \textbf{CMake tutorial:} \url{https://cmake.org/cmake/help/latest/guide/tutorial/}
+\item \textbf{GitHub Actions:} \url{https://docs.github.com/en/actions}
+\item \textbf{Docker documentation:} \url{https://docs.docker.com/}
+\item \textbf{Git tutorial:} \url{https://git-scm.com/doc}
+\item \textbf{Google Test:} \url{https://github.com/google/googletest}
+\item Course materials and lecture notes (provided separately)
+\end{itemize}
+
+\subsection{Getting Help}
+
+\begin{itemize}
+\item Office hours (schedule TBD)
+\item Course forum/discussion board (GitHub Discussions in classroom organization)
+\item Email instructors (response within 48 hours typically)
+\item Peer collaboration (encouraged, but final work must be your own)
+\end{itemize}
+
+\section{Academic Integrity}
+
+\subsection{Collaboration Policy}
+
+\textbf{This is an individual assignment.} While collaboration is limited, the following applies:
+
+\begin{itemize}
+\item Discussion of general concepts and approaches with classmates is encouraged
+\item You may discuss debugging strategies (but not share code solutions)
+\item You must write all your own code independently
+\item You must write your own report independently
+\item All external sources (books, articles, websites, AI tools) must be properly cited
+\item Code sharing between students is not permitted
+\item Your repository must contain only your own work
+\end{itemize}
+
+\subsection{Prohibited Activities}
+
+\begin{itemize}
+\item Copying code from other students or online sources without attribution
+\item Using AI tools to generate significant portions of code without disclosure and understanding
+\item Submitting work done by others as your own
+\item Sharing your code publicly before the final deadline
+\end{itemize}
+
+\subsection{Use of AI Tools}
+
+This project follows the CSMI AI Policy available at: \url{https://csmi.cemosis.fr/fr/csmi/ai-policy.html}
+
+\textbf{Key points:}
+\begin{itemize}
+\item AI tools (GitHub Copilot, ChatGPT, etc.) may be used as learning and development aids
+\item You must fully understand and be able to explain all code you submit
+\item You must be able to defend your implementation choices during the oral presentation
+\item Significant use of AI-generated code must be disclosed in your report
+\item AI suggestions should be reviewed, understood, and adapted to your specific needs
+\item AI should assist your learning, not replace it
+\item You are responsible for all code submitted, regardless of its origin
+\item Failure to understand your own code will be reflected in your grade
+\end{itemize}
+
+\textbf{Recommended practices:}
+\begin{itemize}
+\item Use AI to explain concepts you don't understand
+\item Use AI to suggest approaches, but implement yourself
+\item Use AI for code review and optimization suggestions
+\item Document AI usage in comments when significant
+\item Always verify AI-generated code through testing
+\end{itemize}
+
+\section{FAQ}
+
+\subsection{General Questions}
+
+\textbf{Q: Can I work in a team?}\\
+A: No, this is an individual assignment. Each student must complete the project independently.
+
+\textbf{Q: What if I'm not familiar with Linux/Docker/GitHub?}\\
+A: These are learning objectives of the course. Start early, use provided resources, and ask for help during office hours.
+
+\textbf{Q: Can I use Windows for development?}\\
+A: Yes, but use WSL2 for consistency with CI environment. Docker works on all platforms.
+
+\subsection{Technical Questions}
+
+\textbf{Q: Which testing framework should I use?}\\
+A: Google Test or Catch2 are recommended, but any reasonable C++ testing framework is acceptable.
+
+\textbf{Q: How many tests do I need?}\\
+A: Quality over quantity. Cover critical functionality and edge cases. Aim for >70\% coverage of core components.
+
+\textbf{Q: What if my CI pipeline fails?}\\
+A: Debugging CI is part of the learning process. Check logs, test locally first, and ask for help if stuck.
+
+\textbf{Q: Can I use additional C++ libraries?}\\
+A: Only STL and Eigen are allowed for the core implementation. Testing frameworks and build tools are exceptions.
+
+\subsection{Grading Questions}
+
+\textbf{Q: Can I discuss my project with other students?}\\
+A: You may discuss general concepts and approaches, but all code and written work must be your own. Code sharing is not permitted.
+
+\textbf{Q: Can I resubmit if I miss a deadline?}\\
+A: Late submissions are accepted with penalties as specified. Coordinate with instructors for exceptional circumstances.
+
+\textbf{Q: What happens if Version 1 doesn't work completely?}\\
+A: Partial credit is given for partial functionality. Document what works and what doesn't. Continue improving for Version 2.
+
+\textbf{Q: How should I use AI tools like GitHub Copilot?}\\
+A: Follow the CSMI AI Policy (\url{https://csmi.cemosis.fr/fr/csmi/ai-policy.html}). AI tools may assist your learning, but you must understand all code you submit. Document significant AI usage in your report.
+
+\textbf{Q: Will I be penalized for using AI?}\\
+A: No, as long as you follow the CSMI AI Policy. However, you will be penalized if you cannot explain or understand code in your project during the presentation.
+
+\section{Conclusion}
+
+This project combines technical depth with practical software engineering skills. Success requires:
+\begin{itemize}
+\item Early start and consistent effort
+\item Good time management
+\item Attention to both code quality and documentation
+\item Effective use of version control and CI/CD
+\item Clear communication in report and presentation
+\end{itemize}
+
+The skills learned here—C++ programming, finite element methods, version control, CI/CD, containerization, and technical communication—are directly applicable to careers in scientific computing, software engineering, and research.
+
+Good luck, and don't hesitate to ask for help when needed!
+
+\end{document}
